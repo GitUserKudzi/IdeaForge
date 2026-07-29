@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>IdeaForge — Prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ============================================================ -->
+<!-- LOGIN -->
+<!-- ============================================================ -->
+<div class="screen active" id="screen-login">
+  <div class="auth-wrap">
+    <div class="blob b1"></div>
+    <div class="blob b2"></div>
+    <div class="auth-card">
+      <div class="auth-brand"><div class="mark">IF</div><div class="name">IdeaForge</div></div>
+      <p class="auth-sub" id="login-subtitle">Sign in to submit and review ideas.</p>
+
+      <form id="login-form">
+        <div class="field"><label>Email</label><input id="login-email" type="email" placeholder="you@smartzambia.gov.zm" required></div>
+        <div class="field"><label>Password</label><input id="login-password" type="password" placeholder="••••••••" required></div>
+        <div id="login-error" style="display:none;color:var(--red);font-size:12.5px;margin:-8px 0 14px;"></div>
+        <button class="btn btn-primary" type="submit" id="login-submit-btn" style="width:100%;justify-content:center;padding:12px;">Sign in</button>
+      </form>
+
+      <form id="register-form" style="display:none;">
+        <div class="field"><label>Full name</label><input id="register-name" placeholder="Your name" required></div>
+        <div class="field"><label>Email</label><input id="register-email" type="email" placeholder="you@smartzambia.gov.zm" required></div>
+        <div class="field"><label>Password</label><input id="register-password" type="password" placeholder="At least 6 characters" required></div>
+        <div id="register-error" style="display:none;color:var(--red);font-size:12.5px;margin:-8px 0 14px;"></div>
+        <button class="btn btn-primary" type="submit" id="register-submit-btn" style="width:100%;justify-content:center;padding:12px;">Create account</button>
+      </form>
+
+      <div class="divider" id="auth-toggle-divider">new here?</div>
+      <button class="demo-card" id="show-register-btn" style="width:100%;border:1px dashed var(--border);cursor:pointer;">
+        <div class="demo-avatar" style="background:var(--copper-light);color:var(--copper-dark);">+</div>
+        <div style="text-align:left;"><div class="demo-name">Create an account</div><div class="demo-role">@smartzambia.gov.zm email required</div></div>
+      </button>
+      <button class="demo-card" id="show-login-btn" style="width:100%;border:1px dashed var(--border);cursor:pointer;display:none;">
+        <div class="demo-avatar" style="background:var(--gold-light);color:#8A6316;">←</div>
+        <div style="text-align:left;"><div class="demo-name">Back to sign in</div><div class="demo-role">Already have an account</div></div>
+      </button>
+      <button class="demo-card" id="quickfill-admin" style="width:100%;cursor:pointer;">
+        <div class="demo-avatar" style="background:var(--gold-light);color:#8A6316;">AD</div>
+        <div style="text-align:left;"><div class="demo-name">Use seeded admin account</div><div class="demo-role">Fills the seeded demo credentials</div></div>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- EMPLOYEE APP -->
+<!-- ============================================================ -->
+<div class="screen" id="screen-employee">
+  <div class="app">
+    <div class="sidebar">
+      <div class="brand"><div class="mark">IF</div><div class="name">IdeaForge</div></div>
+      <div class="nav-label">Workspace</div>
+      <button class="nav-item active" data-view="e-dashboard"><span class="ic">${I.grid}</span>Dashboard</button>
+      <button class="nav-item" data-view="e-feed"><span class="ic">${I.list}</span>Idea feed</button>
+      <button class="nav-item" data-view="e-submit"><span class="ic">${I.plus}</span>Submit idea</button>
+      <button class="nav-item" data-view="e-notifications"><span class="ic">${I.bell}</span>Notifications</button>
+      <button class="nav-item" data-view="e-profile"><span class="ic">${I.user}</span>Profile</button>
+      <div class="sidebar-foot">
+        <button class="logout-btn" onclick="enterApp('login')">${I.logout} Log out</button>
+      </div>
+    </div>
+    <div class="main">
+      <div class="topbar">
+        <div class="crumb">IdeaForge / <b class="e-crumb">Dashboard</b></div>
+        <div class="search">${I.search} Search ideas…</div>
+        <div class="top-actions">
+          <button class="btn btn-primary" data-view="e-submit">${I.plus} New idea</button>
+          <div class="icon-btn">${I.bell}</div>
+          <div class="avatar">CM</div>
+        </div>
+      </div>
+      <div class="content">
+
+        <div class="view active" id="v-e-dashboard">
+          <h1 class="page-title">Good morning, Chanda</h1>
+          <p class="page-sub">Here's what's happening with your ideas.</p>
+          <div class="card pad" style="background:linear-gradient(120deg,var(--ledger),var(--ledger-3));color:#fff;margin-bottom:22px;display:flex;justify-content:space-between;align-items:center;overflow:hidden;position:relative;">
+            <div style="position:relative;z-index:1;">
+              <div style="font-family:var(--font-display);font-weight:600;font-size:18px;margin-bottom:5px;">Have an idea worth sharing?</div>
+              <div style="font-size:13px;opacity:.8;">Submit a proposal — it appears in the feed once posted.</div>
+            </div>
+            <button class="btn" style="background:#fff;color:var(--copper-dark);position:relative;z-index:1;" data-view="e-submit">Submit idea</button>
+          </div>
+          <div class="grid grid-2" style="margin-bottom:22px;">
+            <div class="card stat"><div class="ic" style="background:var(--copper-light);color:var(--copper-dark);">${I.list}</div><div class="num" id="stat-my-ideas">–</div><div class="lbl">Ideas you've submitted</div></div>
+            <div class="card stat"><div class="ic" style="background:var(--moss-light);color:#2B5138;">${I.up}</div><div class="num" id="stat-my-upvotes">–</div><div class="lbl">Total upvotes received</div></div>
+          </div>
+          <div class="grid grid-2">
+            <div class="card pad">
+              <div style="font-weight:700;font-size:14.5px;margin-bottom:14px;">Your ideas</div>
+              <div id="my-ideas-list" style="display:flex;flex-direction:column;gap:10px;">
+                <div style="font-size:13px;color:var(--faint);">Loading…</div>
+              </div>
+            </div>
+            <div class="future-panel">
+              <span class="future future-stamp">Coming soon</span>
+              <div style="font-weight:700;font-size:14px;margin-bottom:7px;">Notifications &amp; drafts</div>
+              <div style="font-size:12.5px;color:var(--muted);line-height:1.6;">Approval alerts, comment/vote pings, and autosaved drafts are on the roadmap.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="view" id="v-e-feed">
+          <h1 class="page-title">Idea feed</h1>
+          <p class="page-sub">All active and pinned ideas across the organization.</p>
+          <div class="toolbar">
+            <input class="filter-search" id="employee-search" placeholder="Search ideas…">
+            <select style="width:150px" id="employee-category-filter"><option value="">All categories</option><option>Technology</option><option>Policy</option><option>Operations</option><option>Other</option></select>
+          </div>
+          <div id="employee-feed-list" style="display:flex;flex-direction:column;gap:12px;">
+            <div style="font-size:13px;color:var(--faint);">Loading ideas…</div>
+</div>
+        </div>
+
+        <div class="view" id="v-e-submit">
+          <h1 class="page-title">Submit an idea</h1>
+          <p class="page-sub">It'll appear in the feed as soon as you post it.</p>
+          <div class="card pad" style="max-width:640px;">
+            <div class="field"><label>Title</label><input id="submit-title" placeholder="Sum it up in one line"></div>
+            <div class="field"><label>Category</label>
+              <select id="submit-category"><option>Technology</option><option>Policy</option><option>Operations</option><option>Other</option></select>
+            </div>
+            <div class="field"><label>Description</label><textarea id="submit-description" rows="5" placeholder="What's the problem, and what are you proposing?"></textarea></div>
+            <div id="submit-error" style="display:none;color:var(--red);font-size:12.5px;margin-bottom:10px;"></div>
+            <div style="display:flex;justify-content:flex-end;gap:10px;">
+              <button class="btn btn-primary" id="submit-idea-btn">Post idea</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="view" id="v-e-detail">
+          <button class="btn btn-ghost" style="padding-left:0;margin-bottom:12px;" data-view="e-feed">${I.back} Back to feed</button>
+          <div class="grid grid-2">
+            <div>
+              <div class="card pad" id="e-detail-main">
+                <div style="font-size:13px;color:var(--faint);">Loading…</div>
+              </div>
+              <div class="card pad" style="margin-top:18px;">
+                <div style="font-weight:700;font-size:14.5px;margin-bottom:13px;" id="e-detail-comment-count">Comments</div>
+                <div class="field" style="display:flex;gap:10px;margin-bottom:8px;">
+                  <div class="c-avatar" id="e-comment-avatar">--</div>
+                  <textarea rows="2" id="e-detail-comment-text" placeholder="Add a comment…" style="flex:1"></textarea>
+                </div>
+                <div id="e-comment-error" style="display:none;color:var(--red);font-size:12.5px;margin-bottom:8px;"></div>
+                <div style="text-align:right;margin-bottom:12px;"><button class="btn btn-primary" id="e-detail-comment-submit" style="padding:8px 15px;font-size:13px;">Post comment</button></div>
+                <div id="e-detail-comments"></div>
+              </div>
+            </div>
+            <div>
+              <div class="card pad">
+                <div style="font-weight:700;font-size:13.5px;margin-bottom:9px;">About this idea</div>
+                <div style="font-size:12.5px;color:var(--muted);line-height:1.8;">Votes and comments update live from the IdeaForge API.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="view" id="v-e-notifications">
+          <h1 class="page-title">Notifications</h1>
+          <div class="future-panel">
+            <span class="future future-stamp">Coming soon</span>
+            <div style="font-weight:700;margin-bottom:7px;">Nothing here yet</div>
+            <p style="font-size:13px;color:var(--muted);line-height:1.6;max-width:520px;">Once available, this will surface status changes, new comments, and new votes on ideas you've submitted.</p>
+          </div>
+        </div>
+
+        <div class="view" id="v-e-profile">
+          <h1 class="page-title">Profile</h1>
+          <div class="future-panel">
+            <span class="future future-stamp">Coming soon</span>
+            <div style="font-weight:700;margin-bottom:7px;">Nothing here yet</div>
+            <p style="font-size:13px;color:var(--muted);line-height:1.6;max-width:520px;">Department, avatar photo, achievements, and an activity feed are on the roadmap.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- ADMIN APP -->
+<!-- ============================================================ -->
+<div class="screen" id="screen-admin">
+  <div class="app">
+    <div class="sidebar">
+      <div class="brand"><div class="mark">IF</div><div class="name">IdeaForge</div></div>
+      <div class="workspace-tag"><span class="dot"></span>Admin workspace</div>
+      <div class="nav-label">Moderation</div>
+      <button class="nav-item active" data-view="a-dashboard"><span class="ic">${I.grid}</span>Admin dashboard</button>
+      <button class="nav-item" data-view="a-feed"><span class="ic">${I.list}</span>All ideas</button>
+      <button class="nav-item" data-view="a-approved"><span class="ic">${I.check}</span>Approved projects</button>
+      <button class="nav-item" data-view="a-panel"><span class="ic">${I.gear}</span>Admin panel</button>
+      <div class="sidebar-foot">
+        <button class="logout-btn" onclick="enterApp('login')">${I.logout} Log out</button>
+      </div>
+    </div>
+    <div class="main">
+      <div class="topbar">
+        <div class="crumb">IdeaForge / Admin / <b class="a-crumb">Dashboard</b></div>
+        <div class="search">${I.search} Search ideas…</div>
+        <div class="top-actions">
+          <div class="icon-btn">${I.bell}</div>
+          <div class="avatar" style="background:var(--gold-light);color:#8A6316;">AD</div>
+        </div>
+      </div>
+      <div class="content">
+
+        <div class="view active" id="v-a-dashboard">
+          <h1 class="page-title">Admin dashboard</h1>
+          <p class="page-sub">Moderation queue and organization-wide idea stats.</p>
+          <div class="grid grid-2" style="margin-bottom:22px;">
+            <div class="card stat"><div class="ic" style="background:var(--copper-light);color:var(--copper-dark);">${I.list}</div><div class="num" id="admin-stat-total">–</div><div class="lbl">Visible ideas (active + pinned)</div></div>
+            <div class="card stat"><div class="ic" style="background:var(--gold-light);color:#8A6316;">${I.star}</div><div class="num" id="admin-stat-pinned">–</div><div class="lbl">Currently pinned</div></div>
+          </div>
+          <p style="font-size:12px;color:var(--faint);margin:-14px 0 18px;">Archived/deleted counts aren't shown — the current API only exposes active and pinned posts.</p>
+          <div class="card pad">
+            <div style="font-weight:700;font-size:14.5px;margin-bottom:15px;">Recent submissions</div>
+            <table>
+              <tr><th>Idea</th><th>Author</th><th>Category</th><th>Votes</th><th>Status</th></tr>
+              <tbody id="admin-recent-table-body">
+                <tr><td colspan="5" style="color:var(--faint);">Loading…</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="view" id="v-a-feed">
+          <h1 class="page-title">All ideas</h1>
+          <p class="page-sub">Active and pinned ideas visible through the current API.</p>
+          <div class="toolbar">
+            <input class="filter-search" id="admin-search" placeholder="Search ideas…">
+            <select style="width:150px" id="admin-category-filter"><option value="">All categories</option><option>Technology</option><option>Policy</option><option>Operations</option><option>Other</option></select>
+          </div>
+          <div id="admin-feed-list" style="display:flex;flex-direction:column;gap:12px;">
+            <div style="font-size:13px;color:var(--faint);">Loading ideas…</div>
+          </div>
+        </div>
+
+        <div class="view" id="v-a-detail">
+          <button class="btn btn-ghost" style="padding-left:0;margin-bottom:12px;" data-view="a-feed">${I.back} Back to all ideas</button>
+          <div class="grid grid-2">
+            <div>
+              <div class="card pad" id="a-detail-main">
+                <div style="font-size:13px;color:var(--faint);">Loading…</div>
+              </div>
+              <div class="card pad" style="margin-top:18px;">
+                <div style="font-weight:700;font-size:14.5px;margin-bottom:13px;" id="a-detail-comment-count">Comments</div>
+                <div id="a-detail-comments"></div>
+              </div>
+            </div>
+            <div>
+              <div class="card pad">
+                <div style="font-weight:700;font-size:14px;margin-bottom:11px;">Moderation</div>
+                <label>Post status</label>
+                <select class="status-select" id="a-status-select" style="width:100%;"><option value="active">Active</option><option value="pinned">Pinned</option><option value="archived">Archived</option><option value="deleted">Deleted</option></select>
+                <button class="btn btn-outline" id="a-status-update-btn" style="width:100%;justify-content:center;margin-top:11px;">Update status</button>
+                <div id="a-status-msg" style="display:none;font-size:12px;margin-top:8px;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="view" id="v-a-approved">
+          <h1 class="page-title">Approved projects</h1>
+          <p class="page-sub">Ideas that have moved from the feed into funded, in-motion projects.</p>
+          <p style="font-size:12px;color:var(--faint);margin:-16px 0 18px;">Static preview — the backend has no project-approval or sign-off endpoints yet.</p>
+
+          <div class="grid grid-3" style="margin-bottom:22px;">
+            <div class="card stat"><div class="ic" style="background:var(--moss-light);color:#2B5138;">${I.seal}</div><div class="num">4</div><div class="lbl">Total approved projects</div></div>
+            <div class="card stat"><div class="ic" style="background:var(--copper-light);color:var(--copper-dark);">${I.check}</div><div class="num">2</div><div class="lbl">Completed &amp; signed off</div></div>
+            <div class="card stat"><div class="ic" style="background:var(--gold-light);color:#8A6316;">${I.clock}</div><div class="num">2</div><div class="lbl">Awaiting sign-off</div></div>
+          </div>
+
+          <div class="card pad">
+            <div style="font-weight:700;font-size:14.5px;margin-bottom:15px;">Approval register</div>
+            <table>
+              <tr><th>Project</th><th>Approved on</th><th>Approved by</th><th>Completed</th><th>Signed off</th></tr>
+              <tr>
+                <td>Paperless procurement pilot</td>
+                <td style="font-family:var(--font-mono);font-size:12.5px;">14 Mar 2026</td>
+                <td>Mutale Kunda</td>
+                <td><span class="badge b-active">${I.check} Completed</span></td>
+                <td><span class="badge b-active">${I.check} 10 May 2026</span></td>
+              </tr>
+              <tr>
+                <td>Unified visitor check-in kiosk</td>
+                <td style="font-family:var(--font-mono);font-size:12.5px;">2 May 2026</td>
+                <td>Mutale Kunda</td>
+                <td><span class="badge b-active">${I.check} Completed</span></td>
+                <td><span class="badge b-active">${I.check} 30 Jun 2026</span></td>
+              </tr>
+              <tr>
+                <td>Automated leave-request routing</td>
+                <td style="font-family:var(--font-mono);font-size:12.5px;">12 Jun 2026</td>
+                <td>Mutale Kunda</td>
+                <td><span class="badge b-pinned">${I.clock} In progress</span></td>
+                <td><span class="badge b-archived">Not yet signed off</span></td>
+              </tr>
+              <tr>
+                <td>Shared document translation tool</td>
+                <td style="font-family:var(--font-mono);font-size:12.5px;">1 Jul 2026</td>
+                <td>Mutale Kunda</td>
+                <td><span class="badge b-pinned">${I.clock} In progress</span></td>
+                <td><span class="badge b-archived">Not yet signed off</span></td>
+              </tr>
+            </table>
+          </div>
+        </div>
+
+        <div class="view" id="v-a-panel">
+          <h1 class="page-title">Admin panel</h1>
+          <p class="page-sub">Moderate submitted ideas.</p>
+          <div class="card pad">
+            <table>
+              <tr><th>Idea</th><th>Author</th><th>Category</th><th>Votes</th><th>Status</th><th></th></tr>
+              <tbody id="admin-panel-table-body">
+                <tr><td colspan="6" style="color:var(--faint);">Loading…</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="future-panel" style="margin-top:18px;">
+            <span class="future future-stamp">Coming soon</span>
+            <div style="font-weight:700;margin-bottom:7px;">User management &amp; analytics</div>
+            <p style="font-size:13px;color:var(--muted);">A full user directory and organization-wide analytics dashboard are on the roadmap.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
