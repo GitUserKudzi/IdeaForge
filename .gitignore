@@ -1,0 +1,14 @@
+# Settings with secrets (share backend/.env.example instead)
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Editors and operating systems
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
