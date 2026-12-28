@@ -3,6 +3,7 @@
 </p>
 
 <p align="center">
+  <a href="#screens">Screens</a> ·
   <a href="#tech-stack">Tech stack</a> ·
   <a href="#architecture">Architecture</a> ·
   <a href="#repository-layout">Layout</a> ·
@@ -11,6 +12,16 @@
 </p>
 
 A small full-stack app: posts, comments, votes and role-based moderation.
+
+## Screens
+
+![The idea feed: each idea with its votes, category, status and an upvote button](docs/images/idea-feed.png)
+
+| One idea | Admin dashboard |
+|:--------:|:---------------:|
+| <img src="docs/images/idea-detail.png" alt="An idea with its description, votes and comments"> | <img src="docs/images/admin-dashboard.png" alt="Totals and a table of recent ideas with their status"> |
+
+<sub>Sample data. The people and ideas are made up.</sub>
 
 ## Tech stack
 
